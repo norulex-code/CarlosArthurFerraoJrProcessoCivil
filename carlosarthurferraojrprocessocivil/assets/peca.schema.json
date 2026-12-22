@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Peça processual",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["versao", "status", "tipo_peca", "nome_peca", "instancia", "processo", "parte_representada", "partes", "citacoes", "pendencias", "dados_faltantes"],
+  "properties": {
+    "versao": {"const": "1.0"},
+    "status": {"enum": ["completa", "com_pendencias", "dados_insuficientes"]},
+    "tipo_peca": {"enum": ["peticao_inicial", "contestacao", "peticao_intermediaria", "apelacao", "contrarrazoes_apelacao", "agravo_instrumento", "contrarrazoes_agravo", "agravo_interno", "embargos_declaracao", "contrarrazoes_embargos", "recurso_especial", "recurso_extraordinario", "contrarrazoes_resp", "contrarrazoes_re", "agravo_em_resp_re", "memoriais", "outra"]},
+    "nome_peca": {"type": "string", "minLength": 3},
+    "instancia": {"enum": ["1grau", "TJ", "TRF", "STJ", "STF", "outra"]},
+    "resumo": {"type": "string", "description": "Tese e resultado pretendido, em até três frases."},
+    "processo": {
+      "type": "object", "additionalProperties": false, "required": ["autor", "reu"],
+      "properties": {
+        "numero": {"type": ["string", "null"]},
+        "classe": {"type": ["string", "null"]},
+        "autor": {"type": "string"},
+        "reu": {"type": "string"},
+        "data_publicacao_acordao": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Só em REsp e RE."}
+      }
+    },
+    "parte_representada": {
+      "type": "object", "additionalProperties": false, "required": ["nome", "polo"],
+      "properties": {"nome": {"type": "string"}, "polo": {"enum": ["ativo", "passivo", "terceiro"]}}
+    },
+    "partes": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["vocativo", "abertura", "secoes"],
+        "properties": {
+          "vocativo": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "identificacao": {"type": "array", "items": {"type": "string"}},
+          "abertura": {"type": "string", "minLength": 10},
+          "secoes": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["titulo", "blocos"],
+              "properties": {
+                "titulo": {"type": "string", "minLength": 2},
+                "blocos": {
+                  "type": "array", "minItems": 1,
+                  "items": {
+                    "type": "object", "additionalProperties": false, "required": ["tipo", "texto"],
+                    "properties": {
+                      "tipo": {"enum": ["paragrafo", "subtitulo", "citacao", "item"]},
+                      "texto": {"type": "string", "minLength": 1},
+                      "rotulo": {"type": "string"},
+                      "citacao_id": {"type": "string"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fecho": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "local": {"type": "string"},
+        "data": {"type": "string", "description": "Por extenso. Sem ela, usa a data do dia."},
+        "advogado": {"type": "string"},
+        "oab": {"type": "string"}
+      }
+    },
+    "citacoes": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "tipo", "referencia", "verificada"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_-]+$"},
+          "tipo": {"enum": ["jurisprudencia", "sumula", "tema", "doutrina", "norma"]},
+          "referencia": {"type": "string", "description": "Referência completa, como aparece na peça."},
+          "tribunal": {"type": "string"},
+          "numero": {"type": "string"},
+          "orgao_julgador": {"type": "string"},
+          "relator": {"type": "string"},
+          "data_julgamento": {"type": "string"},
+          "fonte_url": {"type": ["string", "null"]},
+          "verificada": {"type": "boolean"},
+          "observacao": {"type": "string"}
+        }
+      }
+    },
+    "pendencias": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["categoria", "descricao", "bloqueia_protocolo"],
+        "properties": {
+          "categoria": {"enum": ["prazo", "dado", "fato", "citacao", "documento", "risco", "outro"]},
+          "descricao": {"type": "string"},
+          "bloqueia_protocolo": {"type": "boolean"}
+        }
+      }
+    },
+    "dados_faltantes": {"type": "array", "items": {"type": "string"}},
+    "formatacao": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "fonte": {"type": "string"},
+        "tamanho": {"type": "number", "minimum": 9, "maximum": 14},
+        "recuo_primeira_linha_cm": {"type": "number", "minimum": 0, "maximum": 5}
+      }
+    }
+  }
+}

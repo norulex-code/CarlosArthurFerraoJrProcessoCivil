@@ -1,0 +1,16 @@
+{
+  "tipo_peca": "contrarrazoes_apelacao",
+  "parte_representada": {
+    "nome": "Maria Exemplo",
+    "polo": "ativo"
+  },
+  "data_intimacao": "2026-12-15",
+  "tese": "Manutenção da sentença; o defeito do produto foi provado por laudo.",
+  "resultado_pretendido": "Desprovimento da apelação e majoração dos honorários.",
+  "observacoes": "",
+  "fecho": {
+    "local": "Cidade/UF",
+    "advogado": "Nome do Advogado",
+    "oab": "OAB/UF 000.000"
+  }
+}

@@ -1,0 +1,14 @@
+# Nunca versionar autos, peças geradas nem credenciais
+*.pdf
+*.docx
+*.zip
+*.skill
+saida/
+autos/
+pedidos/
+.env*
+*.key
+*.pem
+__pycache__/
+node_modules/
+.DS_Store

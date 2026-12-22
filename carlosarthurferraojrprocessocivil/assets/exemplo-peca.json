@@ -1,0 +1,115 @@
+{
+  "versao": "1.0",
+  "status": "com_pendencias",
+  "tipo_peca": "contrarrazoes_apelacao",
+  "nome_peca": "Contrarrazões à Apelação",
+  "instancia": "TJ",
+  "resumo": "Exemplo fictício. Defende a manutenção da sentença de procedência.",
+  "processo": {
+    "numero": "0000001-40.2026.8.17.2001",
+    "classe": "Procedimento comum cível",
+    "autor": "Maria Exemplo",
+    "reu": "Loja Fictícia Ltda."
+  },
+  "parte_representada": {
+    "nome": "Maria Exemplo",
+    "polo": "ativo"
+  },
+  "partes": [
+    {
+      "vocativo": [
+        "Excelentíssimo(a) Senhor(a) Doutor(a) Juiz(a) de Direito da 1ª Vara Cível da Comarca do Recife"
+      ],
+      "abertura": "**MARIA EXEMPLO**, já qualificada nos autos, por seu advogado, vem, respeitosamente, apresentar **CONTRARRAZÕES À APELAÇÃO** interposta por Loja Fictícia Ltda., com fundamento no art. 1.010, § 1º, c/c art. 1.003, § 5º, do CPC, requerendo a sua juntada e a remessa dos autos ao Tribunal.",
+      "secoes": []
+    },
+    {
+      "vocativo": [
+        "Egrégio Tribunal de Justiça do Estado de Pernambuco",
+        "Colenda Câmara Cível",
+        "Ilustres Desembargadores"
+      ],
+      "identificacao": [
+        "Apelante: Loja Fictícia Ltda.",
+        "Apelada: Maria Exemplo"
+      ],
+      "abertura": "A sentença deu solução correta à causa e deve ser mantida, pelas razões que seguem.",
+      "secoes": [
+        {
+          "titulo": "Da tempestividade",
+          "blocos": [
+            {
+              "tipo": "paragrafo",
+              "texto": "A apelada foi intimada em {{pendente:data da intimação}}, e estas contrarrazões são apresentadas no prazo de 15 dias úteis."
+            }
+          ]
+        },
+        {
+          "titulo": "Dos fundamentos para manutenção da sentença",
+          "blocos": [
+            {
+              "tipo": "subtitulo",
+              "texto": "O defeito do produto foi provado"
+            },
+            {
+              "tipo": "paragrafo",
+              "texto": "O laudo técnico (ID 000000) atesta o defeito de fabricação. A apelante não o impugnou na contestação e só o fez em *apelação*, quando a matéria já estava preclusa."
+            },
+            {
+              "tipo": "citacao",
+              "texto": "Trecho literal do precedente, transcrito da fonte oficial (...).",
+              "citacao_id": "c1"
+            }
+          ]
+        },
+        {
+          "titulo": "Do pedido",
+          "blocos": [
+            {
+              "tipo": "paragrafo",
+              "texto": "Diante do exposto, requer:"
+            },
+            {
+              "tipo": "item",
+              "rotulo": "a)",
+              "texto": "o não conhecimento do recurso no ponto em que inova;"
+            },
+            {
+              "tipo": "item",
+              "rotulo": "b)",
+              "texto": "no mérito, o seu integral desprovimento;"
+            },
+            {
+              "tipo": "item",
+              "rotulo": "c)",
+              "texto": "a majoração dos honorários, nos termos do art. 85, § 11, do CPC."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fecho": {
+    "local": "Cidade/UF",
+    "advogado": "Nome do Advogado",
+    "oab": "OAB/UF 000.000"
+  },
+  "citacoes": [
+    {
+      "id": "c1",
+      "tipo": "jurisprudencia",
+      "referencia": "Precedente fictício, só para mostrar o formato",
+      "fonte_url": null,
+      "verificada": false,
+      "observacao": "substituir por precedente real"
+    }
+  ],
+  "pendencias": [
+    {
+      "categoria": "prazo",
+      "descricao": "Confirmar a data da intimação e o termo final do prazo",
+      "bloqueia_protocolo": true
+    }
+  ],
+  "dados_faltantes": []
+}
